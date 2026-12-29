@@ -1,9 +1,9 @@
 # Open Corporate Skills
 
-> **43 production-grade, error-handled Agent Skills for developers, managers, and corporate teams.**  
+> **45 production-grade, error-handled Agent Skills for developers, managers, and corporate teams.**  
 > Works seamlessly across **Claude**, **Codex**, **Antigravity**, **Cursor**, and any AI tool supporting the open `SKILL.md` standard.
 
-![Skills](https://img.shields.io/badge/Skills-43%20Production%20Ready-2563eb)
+![Skills](https://img.shields.io/badge/Skills-45%20Production%20Ready-2563eb)
 ![Safety](https://img.shields.io/badge/Mode-Read--Only%20by%20Default-16a34a)
 ![Compatibility](https://img.shields.io/badge/Tools-Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20Cursor-7c3aed)
 ![Security](https://img.shields.io/badge/Guardrails-Prompt--Injection%20Safe-ea580c)
@@ -82,7 +82,7 @@ flowchart LR
 
 ---
 
-## Skill Catalog (43 Skills)
+## Skill Catalog (45 Skills)
 
 ### 📬 Daily Comms, Triage & Boundaries
 | Skill | Trigger Example | What It Does |
@@ -91,6 +91,8 @@ flowchart LR
 | [`inbox-triage`](skills/inbox-triage/SKILL.md) | *"Triage my inbox"* | Splits Email + Chat into *Needs My Reply*, *Waiting on Others*, *FYI*, and *Noise*, with ready-to-approve draft replies. |
 | [`follow-up-nudge`](skills/follow-up-nudge/SKILL.md) | *"Who am I waiting on?"* | Finds unanswered emails, Slack asks, pending PR reviews, and blocked tickets, and drafts tone-calibrated follow-up nudges. |
 | [`tough-message`](skills/tough-message/SKILL.md) | *"Help me push back politely"* | Drafts 3 calibrated options (Direct, Executive, Warm) for saying no to scope creep, pushing back on deadlines, or giving hard feedback. |
+| [`humanize-comms`](skills/humanize-comms/SKILL.md) | *"Make this sound human, not AI"* | Rewrites emails, Slack replies, LinkedIn/X posts, and announcements into natural human writing with zero AI cliches or em dashes. |
+| [`jira-comment-coach`](skills/jira-comment-coach/SKILL.md) | *"Write a Jira comment for QA/PM"* | Turns your 1-line note + ticket context into a crisp, human Jira/PR comment calibrated to QA, PM, Dev, or Support. |
 
 ### 🗓️ Meetings, Focus & Global Timezones
 | Skill | Trigger Example | What It Does |
@@ -174,7 +176,7 @@ open-corporate-skills/
     │   └── SKILL.md
     ├── system-map/
     │   └── SKILL.md
-    └── ... (43 skills total)
+    └── ... (45 skills total)
 ```
 
 ## Contributing

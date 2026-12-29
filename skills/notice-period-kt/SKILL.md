@@ -1,6 +1,6 @@
 ---
 name: notice-period-kt
-description: Knowledge Transfer (KT) and handover planner for an employee serving their notice period. Inventories all owned services, repos, Jira tickets, recurring reports, cron jobs, vendor contacts, and recurring meetings, maps each to a successor, flags single-point-of-failure risks, and builds a week-by-week KT schedule with sign-off tracking. Use when the user says "notice period KT", "/notice-period-kt", "knowledge transfer plan", "I resigned, build my handover", or "KT tracker before last working day".
+description: Knowledge Transfer (KT) and handover planner for employees on notice period. Inventories owned repos, Jira tickets, sheets, cron jobs, and recurring meetings into a successor KT schedule with sign-off tracking. Use when the user says "notice period KT", "/notice-period-kt", "knowledge transfer plan", "I resigned, build my handover", or "KT tracker".
 ---
 
 # Notice Period Knowledge Transfer (KT) Planner

@@ -27,6 +27,9 @@ Spot silent clause changes, auto-renewal traps, and one-sided obligations in HR 
 5. **Data Privacy & Subprocessors:** Right to share data with third parties, breach-notification timelines.
 6. **SLA, Pricing & Escalation:** Unilateral price-hike clauses (`"up to X% annually"`), vague SLA credits.
 
+### Error Handling
+If a linked Google Doc, Confluence page, or PDF cannot be read (`Not connected` / `Permission denied`), ask the user to paste the relevant clauses rather than guessing missing terms.
+
 ---
 
 ## 3. Output Contract

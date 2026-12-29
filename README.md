@@ -1,9 +1,9 @@
 # Open Corporate Skills
 
-> **45 production-grade, error-handled Agent Skills for developers, managers, and corporate teams.**  
+> **51 production-grade, error-handled Agent Skills for developers, managers, and corporate teams.**  
 > Works seamlessly across **Claude**, **Codex**, **Antigravity**, **Cursor**, and any AI tool supporting the open `SKILL.md` standard.
 
-![Skills](https://img.shields.io/badge/Skills-45%20Production%20Ready-2563eb)
+![Skills](https://img.shields.io/badge/Skills-51%20Production%20Ready-2563eb)
 ![Safety](https://img.shields.io/badge/Mode-Read--Only%20by%20Default-16a34a)
 ![Compatibility](https://img.shields.io/badge/Tools-Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20Cursor-7c3aed)
 ![Security](https://img.shields.io/badge/Guardrails-Prompt--Injection%20Safe-ea580c)
@@ -82,7 +82,7 @@ flowchart LR
 
 ---
 
-## Skill Catalog (45 Skills)
+## Skill Catalog (51 Skills)
 
 ### 📬 Daily Comms, Triage & Boundaries
 | Skill | Trigger Example | What It Does |
@@ -102,6 +102,7 @@ flowchart LR
 | [`weekly-reset`](skills/weekly-reset/SKILL.md) | *"Weekly reset"* | Reviews slipped tasks, analyzes next week's Calendar capacity, and maps your Top 3 priorities to real focus windows. |
 | [`calendar-audit`](skills/calendar-audit/SKILL.md) | *"Audit my calendar"* | Spots double-bookings, no-agenda recurring meetings, and fragmented days, with polite decline/async drafts. |
 | [`context-switch-tax`](skills/context-switch-tax/SKILL.md) | *"Why did I get nothing done?"* | Forensic audit of Calendar fragmentation, Slack pings, and unplanned interrupts with 3 high-leverage fixes. |
+| [`token-saver`](skills/token-saver/SKILL.md) | *"Save tokens on this task"* | Ultra-lean execution mode using targeted line reads, single-turn batching, and pointer-first answers to cut token usage. |
 | [`timezone-bridge`](skills/timezone-bridge/SKILL.md) | *"Schedule US/EU/India call"* | Finds the fairest overlap slots across global timezones, proposes rotating stretch hours, or sets up async handoffs. |
 
 ### 🕸️ Graphs & Pointers (For Humans & AI Agents)
@@ -143,6 +144,7 @@ flowchart LR
 | [`company-decoder`](skills/company-decoder/SKILL.md) | *"What does this acronym mean?"* | Scans wikis, pinned Slack posts, and announcements to decode internal acronyms, codenames, and unwritten team norms. |
 | [`onboarding-pack`](skills/onboarding-pack/SKILL.md) | *"Starter guide for Payments team"* | Builds a Day 1 Cheat Sheet (who owns what, must-read docs, active epics, glossary) for any team or project. |
 | [`thread-to-faq`](skills/thread-to-faq/SKILL.md) | *"Turn this thread into an FAQ"* | Converts a solved Slack/Email Q&A into a searchable FAQ entry plus a 2-line canned reply for next time. |
+| [`confluence-lean-doc`](skills/confluence-lean-doc/SKILL.md) | *"Write a lean Confluence page"* | Creates human-sounding Confluence/Notion pages with only what is required, skipping bloated AI templates. |
 
 ### 🚪 OOO, Notice Period & Exit
 | Skill | Trigger Example | What It Does |
@@ -157,6 +159,10 @@ flowchart LR
 | [`brag-doc`](skills/brag-doc/SKILL.md) | *"Prep my self review"* | Compiles merged PRs, closed high-impact tickets, authored docs, and kudos into an impact-oriented review packet. |
 | [`shadow-work-ledger`](skills/shadow-work-ledger/SKILL.md) | *"Track my glue work"* | Quantifies invisible labor (`#help` unblocking, interviews, triage, reviews) for promo evidence or boundary setting. |
 | [`one-on-one-coach`](skills/one-on-one-coach/SKILL.md) | *"Prep 1:1 with Sarah"* | Builds a high-trust 1:1 agenda from prior action items, recent wins, burnout signals, and growth goals. |
+| [`salary-appraisal-prep`](skills/salary-appraisal-prep/SKILL.md) | *"Prep for my salary appraisal"* | Organizes impact evidence, natural raise/promotion scripts, and calm fallback moves if budget is tight. |
+| [`skip-level-prep`](skills/skip-level-prep/SKILL.md) | *"Prep for skip-level with VP"* | Builds a high-signal skip-level agenda (2 observations, 1 systemic bottleneck + fix, 2 leadership questions). |
+| [`leave-conflict-planner`](skills/leave-conflict-planner/SKILL.md) | *"Check leave conflicts for Jan"* | Checks team PTO, release freezes, and Jira deadlines before you ask for leave, with a coverage-ready request draft. |
+| [`interview-debrief-notes`](skills/interview-debrief-notes/SKILL.md) | *"Format my interview notes"* | Turns raw interview scratchpad notes into structured, bias-free, evidence-backed hiring scorecard feedback. |
 | [`expense-report`](skills/expense-report/SKILL.md) | *"Reconcile trip expenses"* | Extracts travel/work receipts from Email + Calendar into an itemized table & CSV, flagging missing receipts. |
 | [`vendor-security-triage`](skills/vendor-security-triage/SKILL.md) | *"Security check for this SaaS"* | Evaluates third-party tools across PII, SOC2/DPA, SSO, AI model training, and lock-in for IT/Procurement sign-off. |
 | [`policy-contract-diff`](skills/policy-contract-diff/SKILL.md) | *"Check red flags in this NDA"* | Compares policies, offer letters, NDAs, or MSAs for material changes, auto-renewal traps, and IP/liability red flags. |
@@ -176,12 +182,17 @@ open-corporate-skills/
     │   └── SKILL.md
     ├── system-map/
     │   └── SKILL.md
-    └── ... (45 skills total)
+    └── ... (51 skills total)
 ```
 
 ## Contributing
 
-We welcome new skills, improvements, and connector recipes! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [_shared/CONVENTIONS.md](_shared/CONVENTIONS.md) before opening a PR.
+Want to add a new skill or improve an existing one?
+1. Fork this repo and branch off `development` (`git checkout -b feat/<skill-name>`).
+2. Add your `skills/<skill-name>/SKILL.md` following [CONTRIBUTING.md](CONTRIBUTING.md) and [_shared/CONVENTIONS.md](_shared/CONVENTIONS.md).
+3. Add it to the catalog above and open a Pull Request targeting **`development`** (automated CI + owner review required).
+
+For security issues, see [SECURITY.md](SECURITY.md).
 
 ## License
 

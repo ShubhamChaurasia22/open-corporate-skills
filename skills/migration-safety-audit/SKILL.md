@@ -27,6 +27,9 @@ Catch table-locking, outage-causing database migrations *before* they hit produc
 5. **App-Code Coupling:** Checking if old running pods will crash during rolling deploy if the new column/table isn't backward-compatible.
 6. **Rollback / Down Path:** Whether a safe revert exists if the deploy rolls back.
 
+### Error Handling
+If no migration files are found in the diff or the database engine cannot be inferred from config files, ask once for the file path or DB engine (`Postgres / MySQL / SQLite`) instead of guessing engine-specific lock behavior.
+
 ---
 
 ## 3. Output Contract

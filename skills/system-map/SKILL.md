@@ -23,6 +23,9 @@ Turn any unfamiliar codebase or service into a clear visual graph with exact `fi
 2. **Trace Edges (Callers → Callees):** Follow imports, route registrations, event publishers/subscribers, and DB queries from entrypoint to persistence.
 3. **Record Exact Pointers:** For each node and critical edge, capture `file_path#Lstart-Lend` and the primary symbol (`ClassName` / `function_name`).
 
+### Error Handling
+If the repository is very large (`>500 files`) or external service repos are `Not connected`, map the primary entrypoints and core flow first and mark external services as `[External Boundary]`.
+
 ---
 
 ## 3. Output Contract

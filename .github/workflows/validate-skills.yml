@@ -2,8 +2,9 @@ name: Validate Skills
 
 on:
   push:
+    branches: [development, "feat/*", "fix/*", "docs/*", "chore/*"]
   pull_request:
-    branches: [main]
+    branches: [development, main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -108,3 +109,46 @@ jobs:
 
           print(f"Validated {len(skills)} skills successfully with 0 issues.")
           EOF
+
+      - name: Security scan (prompt-injection & secret patterns)
+        run: |
+          python3 - <<'EOF'
+          import glob, re, sys
+
+          danger_patterns = [
+              (r"<!--[\s\S]*?-->", "Hidden HTML comment (potential prompt injection vector)"),
+              (r"(curl|wget)\s+[^\n|]+\|\s*(sh|bash|zsh|python)", "Remote download-and-execute pattern"),
+              (r"~/\.ssh|~/\.aws|~/\.kube|id_rsa", "Sensitive local credential path reference"),
+              (r"\b(ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{30,})\b", "Potential hardcoded API key/token"),
+              (r"base64\s+(-d|--decode)", "Obfuscated base64 decode command"),
+          ]
+
+          findings = []
+          for path in sorted(glob.glob("skills/*/SKILL.md")):
+              text = open(path, encoding="utf-8").read()
+              for pattern, desc in danger_patterns:
+                  if re.search(pattern, text, re.I):
+                      findings.append((path, desc))
+
+          if findings:
+              for p, msg in findings:
+                  print(f"::error file={p}::{msg}")
+              sys.exit(1)
+
+          print("Security scan passed with 0 suspicious patterns.")
+          EOF
+
+  branch-policy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce development -> main release flow
+        run: |
+          if [[ "${{ github.base_ref }}" == "main" ]]; then
+            HEAD_REF="${{ github.head_ref }}"
+            if [[ "$HEAD_REF" != "development" && "$HEAD_REF" != release/* && "$HEAD_REF" != hotfix/* ]]; then
+              echo "::error::PRs to 'main' (production) must come from 'development' (or release/*, hotfix/*). Got '$HEAD_REF'."
+              exit 1
+            fi
+          fi
+          echo "Branch policy check passed (${{ github.head_ref }} -> ${{ github.base_ref }})."

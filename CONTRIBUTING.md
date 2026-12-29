@@ -29,6 +29,40 @@ skills/
 6. **Output Contract**
    - Exact markdown structure so outputs are predictable and scannable.
 
+## How to Contribute (Step-by-Step)
+1. **Fork & Clone** the repo:
+   ```bash
+   git clone https://github.com/<your-username>/open-corporate-skills.git
+   cd open-corporate-skills
+   git checkout development
+   ```
+2. **Create a Feature Branch** from `development`:
+   ```bash
+   git checkout -b feat/<skill-name>
+   ```
+3. **Add Your Skill** under `skills/<skill-name>/SKILL.md` using the template below and [_shared/CONVENTIONS.md](_shared/CONVENTIONS.md).
+4. **Register It in `README.md`:** Add your skill row to the matching category table and update the total skill count.
+5. **Open a Pull Request targeting `development`:**
+   - All PRs must target `development` (not `main`).
+   - GitHub Actions will automatically run `validate` (YAML, code fences, Mermaid, guardrails, README sync) and the `security-scan` (prompt-injection & secret checks).
+   - Once CI passes and `@ShubhamChaurasia22` approves, your PR will merge into `development` and ship to `main` in the next release!
+
+## Branching & Release Flow
+
+```mermaid
+flowchart LR
+  Fork["1. Fork & Clone"] --> Branch["2. Branch: feat/<skill-name>"]
+  Branch --> Edit["3. Add SKILL.md + Update README"]
+  Edit --> PRDev["4. PR -> development"]
+  PRDev --> CI["5. CI: Validate + Security Scan"]
+  CI --> Review["6. Owner Approval (@ShubhamChaurasia22)"]
+  Review --> Dev["development Branch"]
+  Dev -->|"Release PR"| Main["main (Production Release)"]
+```
+
+- **`main`** is the **production** branch. Direct pushes are blocked; only PRs from `development` (or `release/*` / `hotfix/*`) are accepted as releases.
+- **`development`** is the active integration branch. Open all feature/skill PRs against `development` first (`feat/<skill-name>` → `development`).
+
 ## Pre-PR Checklist
 - [ ] No hardcoded vendor-specific UI paths (e.g., avoid `claude.ai → Settings → ...`).
 - [ ] Tested with at least one missing/disconnected integration to verify graceful degradation.
